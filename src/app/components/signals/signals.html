@@ -1,8 +1,153 @@
-
-
 <div class="signals-container">
-    <h1>Signals</h1>
+  <h1><a href="/"> < </a>Signals</h1>
+  <p>Es una función que contiene un valor y permite reaccionar a los cambios de ese valor.</p>
+  <p>Permite reactividad fine-grained. (solo se actualiza lo necesario)</p>
+  <ul>
+    <p>A diferencia de RxJs:</p>
+    <li>No hay subscribes</li>
+    <li>No hay unsubscribes</li>
+  </ul>
 
-    <p></p>
+  <h3>-------- Ejemplos --------</h3>
+
+  <h3>Signals:</h3>
+  <p>Leer: {{ count() }}</p>
+  <pre><code class="language-typescript">const count = signal({{ '0' }})</code></pre>
+  <pre><code  class="language-typescript"><br> count()</code></pre>
+
+  <br />
+  <p>Para actualizar el valor basado en el valor anterior:</p>
+  <button (click)="count.update(v => v + 1)">Increment</button>
+  <pre><code  class="language-typescript">count.update(v =&gt; v + 1)</code></pre>
+
+  <p>Para escribir un nuevo valor:</p>
+  <button (click)="count.set(0)">Reset</button>
+  <pre><code  class="language-typescript">count.set({{ '0' }})</code></pre>
+
+  <p>Para escribir un nuevo valor:</p>
+  <button (click)="count.set(0)">Mutate</button>
+  <pre><code  class="language-typescript">count.mutate({{ '0' }})</code></pre>
+
+
+
+  <h3>--------------------------------------------------------</h3>
+
+  <h3>Signals II:</h3>
+  <p>Leer: {{ name() }}</p>
+  <pre><code  class="language-typescript"> const name = signal('Aleix');</code></pre>
+  <pre><code  class="language-typescript"><br> name()</code></pre>
+
+  <p>Para escribir un nuevo valor:</p>
+  <button (click)="name.set('Juan')">Cambiar nombre</button>
+  <pre><code  class="language-typescript"> const name = signal('Aleix'); </code></pre>
+  <pre><code  class="language-typescript"><br> name.set('Juan')</code></pre>
+
+  <p>Para actualizar el valor basado en el valor anterior:</p>
+  <button (click)="name.update(n => n.toUpperCase())">Convertir a mayúsculas</button>
+  <pre><code  class="language-typescript"> const name = signal('Aleix'); </code></pre>
+  <pre><code  class="language-typescript"><br> name.update(n =&gt; n.toUpperCase())</code></pre>
+
+  
+
+
+
+  <h3>--------------------------------------------------------</h3>
+
+  <h3>Computed:</h3>
+
+  <ul>
+    <li>Es read-only</li>
+    <li>Se actualiza automáticamente cuando cambian las señales que depende</li>
+    <li>Se usa para derivar datos</li>
+    <li>Evita cálculos innecesarios (código duplicado)</li>
+  </ul>
+
+  <p>Price: {{ price() }}</p>
+  <pre><code  class="language-typescript"> const price = signal({{ '100' }}); </code></pre>
+  <pre><code  class="language-typescript"><br> price()</code></pre>
+
+  <p>Tax: {{ tax() }}</p>
+  <pre><code  class="language-typescript"> const tax = signal({{ '0.21' }}); </code></pre>
+  <pre><code  class="language-typescript"><br> tax()</code></pre>
+
+  <p>Total: {{ total() }}</p>
+  <pre><code  class="language-typescript"> const total = computed(() =&gt; price() * (1 + tax())); </code></pre>
+  <pre><code  class="language-typescript"><br> total()</code></pre>
+
+  <h3>--------------------------------------------------------</h3>
+
+  <h3>Effects:</h3>
+
+  <ul>
+    <li>Permite ejecutar código en respuesta a cambios en señales o computeds</li>
+    <li>No devuelve un valor</li>
+    <li>Se usa para efectos secundarios (side effects)</li>
+  </ul>
+
+  <pre>
+        <code class="language-typescript"> 
+        const changeSingle = signal(false); 
+            <br>effect(() =&gt; 
+                <br>    if (changeSingle()) 
+                    <br>    alert("Reaccionando al cambio de changeSingle (Effect): "); 
+                    <br> );
+                </code>
+            </pre>
+
+  <button (click)="change()">Cambiar</button>
+
+  <p>{{ changeSingle() }}</p>
+
+  <h3>--------------------------------------------------------</h3>
+
+  <h3>Inputs y Outputs con Signals:</h3>
+
+  <p>
+    En lugar de usar @Input() y @Output(), podemos usar señales para comunicar datos entre
+    componentes.
+  </p>
+  <pre>
+        <code class="language-typescript">
+    // Componente padre
+    &lt;app-input-signals [value]="10"&gt;&lt;/app-input-signals&gt;
     
+    // Componente hijo
+    //.ts
+    public value = input.required&gt;number&lt;();
+    //.html
+    Hijo: value()
+    </code>
+</pre>
+
+  <app-input-signals [value]="10" (value2)="value2.set($event)"></app-input-signals>
+
+  <p>Valor desde el padre: {{ value2() }}</p>
+
+  <pre>
+        <code class="language-typescript">
+    // Componente padre
+    &lt;app-input-signals [value]="10" (value2)="value2.set($event)"&gt;&lt;/app-input-signals&gt;
+    
+    // Componente hijo
+    //.ts
+    public value2 = output&gt;string&lt;();
+    onClick() 
+        this.value2.emit(`Output Hijo`);
+    
+    //.html
+    &gt;button (click)="onClick()"&lt;Emitir Output&gt;/button&lt;
+    </code>
+</pre>
+
+  <h3>--------------------------------------------------------</h3>
+
+  <h3>Model -> Two-way binding (moderno)</h3>
+
+
+  untracked()
+
+  mutate()
+
+
+
 </div>

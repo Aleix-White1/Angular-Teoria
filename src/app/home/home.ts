@@ -1,9 +1,8 @@
 import { Component } from '@angular/core';
-import { Signals } from '../components/signals/signals';
 
 @Component({
   selector: 'app-home',
-  imports: [Signals],
+  imports: [],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
